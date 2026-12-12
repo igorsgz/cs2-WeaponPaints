@@ -191,28 +191,28 @@ namespace WeaponPaints
 			Console.ResetColor();
 		}
 		
-		internal static IMenu? CreateMenu(string title)
+		internal static IMenu? CreateMenu(string title, Action<CCSPlayerController>? backAction = null)
 		{
 			var menuType = WeaponPaints.Instance.Config.MenuType.ToLower();
         
 			var menu = menuType switch
 			{
 				_ when menuType.Equals("selectable", StringComparison.CurrentCultureIgnoreCase) =>
-					WeaponPaints.MenuApi?.NewMenu(title),
+					WeaponPaints.MenuApi?.NewMenu(title, back_action: backAction),
 
 				_ when menuType.Equals("dynamic", StringComparison.CurrentCultureIgnoreCase) =>
-					WeaponPaints.MenuApi?.NewMenuForcetype(title, MenuType.ButtonMenu),
+					WeaponPaints.MenuApi?.NewMenuForcetype(title, MenuType.ButtonMenu, back_action: backAction),
 
 				_ when menuType.Equals("center", StringComparison.CurrentCultureIgnoreCase) =>
-					WeaponPaints.MenuApi?.NewMenuForcetype(title, MenuType.CenterMenu),
+					WeaponPaints.MenuApi?.NewMenuForcetype(title, MenuType.CenterMenu, back_action: backAction),
 
 				_ when menuType.Equals("chat", StringComparison.CurrentCultureIgnoreCase) =>
-					WeaponPaints.MenuApi?.NewMenuForcetype(title, MenuType.ChatMenu),
+					WeaponPaints.MenuApi?.NewMenuForcetype(title, MenuType.ChatMenu, back_action: backAction),
 
 				_ when menuType.Equals("console", StringComparison.CurrentCultureIgnoreCase) =>
-					WeaponPaints.MenuApi?.NewMenuForcetype(title, MenuType.ConsoleMenu),
+					WeaponPaints.MenuApi?.NewMenuForcetype(title, MenuType.ConsoleMenu, back_action: backAction),
 
-				_ => WeaponPaints.MenuApi?.NewMenu(title)
+				_ => WeaponPaints.MenuApi?.NewMenu(title, back_action: backAction)
 			};
 
 			return menu;
